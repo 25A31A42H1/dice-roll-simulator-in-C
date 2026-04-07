@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Function to roll a dice
+int rollDice() {
+    return (rand() % 6) + 1;
+}
+
+int main() {
+    int choice;
+    
+    // Seed random number generator
+    srand(time(0));
+
+    printf("🎲 Dice Roll Simulator 🎲\n");
+
+    while (1) {
+        printf("\n1. Roll Dice\n");
+        printf("2. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("You rolled: %d\n", rollDice());
+                break;
+
+            case 2:
+                printf("Exiting... Goodbye!\n");
+                exit(0);
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
